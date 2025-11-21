@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Show Data in DB</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            margin: 20px;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #004080;
+        }
+
+        h2 {
+            text-align: center;
+            color: #0066cc;
+            margin-top: 0;
+        }
+
+        img {
+            display: block;
+            margin: 10px auto;
+            max-width: 200px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: #fff;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        p.message {
+            font-size: 1.1em;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        ul.contacts {
+            list-style-type: disc;
+            padding-left: 40px;
+        }
+
+        ul.contacts li {
+            padding: 6px 0;
+            font-size: 1em;
+            border-bottom: 1px solid #eee;
+        }
+
+        ul.contacts li:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>สวัสดี ประเทศไทย</h1>
+    <img src="{{ url_for('static', filename='images/image001.jpg') }}" alt="รูป ai">
+
+    <div class="container">
+        <h2>68130535 นายธนัชพร หันทะยุง</h2>
+        <p class="message">สาธิตการใช้งาน Python Flask</p>
+        <p>{{ message }}</p>
+
+        <h3>My Contacts:</h3>
+        <ul class="contacts">
+            {% for contact in contacts %}
+            <li>{{ contact }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</body>
+</html>
